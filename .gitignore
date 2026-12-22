@@ -1,0 +1,29 @@
+# Virtual environments & Python caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# Ultralytics / Matplotlib local runtime dirs
+.ultralytics/
+.matplotlib/
+runs/
+runs_improved/
+hard_samples/
+tmp_eval/
+
+# Datasets (too large for GitHub; download via Roboflow)
+dataset.v1i.yolov8/*
+!dataset.v1i.yolov8/data.yaml
+!dataset.v1i.yolov8/README.dataset.txt
+!dataset.v1i.yolov8/README.roboflow.txt
+
+dataset.v2i.yolov8/*
+!dataset.v2i.yolov8/data.yaml
+!dataset.v2i.yolov8/README.dataset.txt
+!dataset.v2i.yolov8/README.roboflow.txt
+
+# OS files
+.DS_Store
+Thumbs.db
