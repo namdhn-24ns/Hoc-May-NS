@@ -19,7 +19,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Vỏ chuối",
         "group": "Hữu cơ",
         "group_en": "Organic",
-        "bgr": (34, 197, 94),
+        "bgr": (94, 197, 34),
         "hex": "#22c55e",
         "min_conf": 0.55,
     },
@@ -27,7 +27,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Vỏ cam",
         "group": "Hữu cơ",
         "group_en": "Organic",
-        "bgr": (22, 163, 74),
+        "bgr": (74, 163, 22),
         "hex": "#16a34a",
         "min_conf": 0.52,
     },
@@ -35,7 +35,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Thủy tinh",
         "group": "Tái chế",
         "group_en": "Recyclable",
-        "bgr": (245, 158, 11),
+        "bgr": (246, 130, 59),
         "hex": "#3b82f6",
         "min_conf": 0.45,
     },
@@ -43,7 +43,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Kim loại",
         "group": "Tái chế",
         "group_en": "Recyclable",
-        "bgr": (234, 179, 8),
+        "bgr": (233, 165, 14),
         "hex": "#0ea5e9",
         "min_conf": 0.48,
     },
@@ -51,7 +51,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Giấy",
         "group": "Tái chế",
         "group_en": "Recyclable",
-        "bgr": (246, 130, 59),
+        "bgr": (241, 102, 99),
         "hex": "#6366f1",
         "min_conf": 0.48,
     },
@@ -59,7 +59,7 @@ CLASS_META: Dict[str, dict] = {
         "vi": "Nhựa",
         "group": "Tái chế",
         "group_en": "Recyclable",
-        "bgr": (56, 189, 248),
+        "bgr": (212, 182, 6),
         "hex": "#06b6d4",
         "min_conf": 0.42,
     },
@@ -72,6 +72,12 @@ CLASS_META: Dict[str, dict] = {
         "min_conf": 0.50,
     },
 }
+
+
+def sample_image_dir() -> Path:
+    """Dataset test images when the dataset is present, otherwise the bundled samples/ folder."""
+    test_dir = BASE_DIR / "dataset.v1i.yolov8" / "test" / "images"
+    return test_dir if test_dir.exists() else BASE_DIR / "samples"
 
 
 @dataclass
@@ -424,14 +430,14 @@ class WasteDetector:
 
         if show_roi:
             rx1, ry1, rx2, ry2 = self.get_roi_bounds(w, h)
-            cv2.rectangle(canvas, (rx1, ry1), (rx2, ry2), (56, 189, 248), 2, cv2.LINE_AA)
+            cv2.rectangle(canvas, (rx1, ry1), (rx2, ry2), (248, 189, 56), 2, cv2.LINE_AA)
             cv2.putText(
                 canvas,
                 "ROI FOCUS ZONE",
                 (rx1 + 8, max(20, ry1 - 8)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.55,
-                (56, 189, 248),
+                (248, 189, 56),
                 2,
                 cv2.LINE_AA,
             )
@@ -462,7 +468,7 @@ class WasteDetector:
 
         if stats is not None:
             hud = f"FPS: {fps:.1f} | {stats.get('inference_ms', 0):.0f}ms | Objects: {len(detections)}"
-            cv2.rectangle(canvas, (0, 0), (w, 34), (15, 23, 42), -1)
-            cv2.putText(canvas, hud, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (226, 232, 240), 2, cv2.LINE_AA)
+            cv2.rectangle(canvas, (0, 0), (w, 34), (42, 23, 15), -1)
+            cv2.putText(canvas, hud, (10, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (240, 232, 226), 2, cv2.LINE_AA)
 
         return canvas

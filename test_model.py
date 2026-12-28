@@ -3,16 +3,18 @@ from pathlib import Path
 
 import cv2
 
-from waste_detector import BASE_DIR, WasteDetector
+from waste_detector import BASE_DIR, WasteDetector, sample_image_dir
 
 
-def evaluate_dataset(detector: WasteDetector, data_yaml: str, split: str, conf: float, agnostic: bool) -> None:
+def evaluate_dataset(detector: WasteDetector, data_yaml: str, split: str) -> None:
+    # mAP needs the full precision-recall curve, so keep Ultralytics' defaults (low conf, per-class NMS)
+    # instead of the runtime threshold used for display.
     metrics = detector.model.val(
         data=str((BASE_DIR / data_yaml) if not Path(data_yaml).is_absolute() else data_yaml),
         split=split,
         device=detector.device,
-        conf=conf,
-        agnostic_nms=agnostic,
+        conf=0.001,
+        agnostic_nms=False,
         plots=False,
     )
     print("\n=== Evaluation Summary ===")
@@ -76,7 +78,7 @@ def main() -> None:
     parser.add_argument("--split", default="test", choices=["train", "val", "test"], help="Dataset split")
     parser.add_argument("--evaluate", action="store_true", help="Run Ultralytics validation metrics")
     parser.add_argument("--image", default=None, help="Single image path")
-    parser.add_argument("--image-dir", default="dataset.v1i.yolov8/test/images", help="Directory of test images")
+    parser.add_argument("--image-dir", default=None, help="Directory of images (default: dataset test split, or samples/)")
     parser.add_argument("--conf", type=float, default=0.48, help="Base confidence threshold")
     parser.add_argument("--clahe", action="store_true", help="Apply CLAHE contrast enhancement")
     parser.add_argument("--no-crop-verify", action="store_true", help="Disable crop verification")
@@ -89,7 +91,7 @@ def main() -> None:
     print(f"Loaded {detector.model_path.name} on {detector.device}")
 
     if args.evaluate:
-        evaluate_dataset(detector, args.data_yaml, args.split, conf=args.conf, agnostic=True)
+        evaluate_dataset(detector, args.data_yaml, args.split)
         return
 
     exts = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
@@ -99,11 +101,11 @@ def main() -> None:
             p = BASE_DIR / p
         paths = [p]
     else:
-        d = Path(args.image_dir)
+        d = Path(args.image_dir) if args.image_dir else sample_image_dir()
         if not d.is_absolute():
             d = BASE_DIR / d
         all_imgs = sorted(p for p in d.iterdir() if p.suffix.lower() in exts)
-        paths = all_imgs[:: max(1, args.step)]
+        paths = all_imgs[:: max(1, args.step)] if len(all_imgs) > args.step else all_imgs
 
     save_dir = Path(args.save_dir) if args.save_dir else None
     run_images(

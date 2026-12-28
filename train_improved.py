@@ -4,7 +4,9 @@ Fixes key flaws found in the original training setup:
 1. Adds background/negative samples (prevents room/hand/desk false positives).
 2. Incorporates user-collected `hard_samples/` automatically if available.
 3. Uses higher-capacity backbone option (`yolo11s.pt` / `yolov8s.pt`) + cosine LR.
-4. Expands scale/perspective/lighting augmentations so smaller handheld camera items are recognized accurately.
+4. Expands scale/translation/lighting augmentations so smaller handheld camera items are recognized accurately.
+5. No rotation or perspective: labels are boxes only, so both would make every training box looser than its object
+   (see experiments/box_tightness.py).
 """
 
 import argparse
@@ -79,6 +81,7 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=45)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--lr0", type=float, default=0.002, help="Initial learning rate (use about 0.0005 to fine-tune best.pt)")
     parser.add_argument("--add-negatives", type=int, default=350, help="Number of synthetic empty background images")
     parser.add_argument("--device", default=None, help="cuda device id or cpu")
     args = parser.parse_args()
@@ -103,14 +106,15 @@ def main() -> None:
         imgsz=args.imgsz,
         device=args.device,
         optimizer="AdamW",
-        lr0=0.002,
+        lr0=args.lr0,
+        warmup_bias_lr=0.0,  # the default 0.1 suits SGD; with AdamW it wrecks the pretrained weights
         cos_lr=True,
         patience=15,
-        # Better match real webcam scale/lighting/perspective variations
+        # Better match real webcam scale/position/lighting variations
         scale=0.7,
-        degrees=15.0,
         translate=0.15,
-        perspective=0.0005,
+        degrees=0.0,
+        perspective=0.0,
         fliplr=0.5,
         hsv_h=0.015,
         hsv_s=0.6,

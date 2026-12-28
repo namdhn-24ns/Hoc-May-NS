@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 from test_real_time import save_hard_sample
-from waste_detector import BASE_DIR, CLASS_META, Detection, WasteDetector
+from waste_detector import BASE_DIR, CLASS_META, Detection, WasteDetector, sample_image_dir
 
 
 HTML_PAGE = r"""<!doctype html>
@@ -322,16 +322,24 @@ $('btnStartCam').onclick = () => {
   }, 400);
 };
 
-$('btnStopCam').onclick = async () => {
-  await fetch('/api/camera/stop', {method: 'POST'});
-  $('mjpegStream').src = '';
+function resetCameraUi(message) {
+  $('mjpegStream').removeAttribute('src');
   $('mjpegStream').style.display = 'none';
   $('serverPlaceholder').style.display = 'block';
   $('btnStartCam').disabled = false;
   $('btnStopCam').disabled = true;
   $('btnCapture').disabled = true;
-  $('serverStatus').textContent = 'Đã tắt camera';
+  $('serverStatus').textContent = message;
   if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+}
+
+$('mjpegStream').onerror = () => {
+  if ($('mjpegStream').hasAttribute('src')) resetCameraUi('Không mở được camera. Kiểm tra webcam rồi thử lại.');
+};
+
+$('btnStopCam').onclick = async () => {
+  await fetch('/api/camera/stop', {method: 'POST'});
+  resetCameraUi('Đã tắt camera');
 };
 
 $('btnCapture').onclick = async () => {
@@ -476,7 +484,7 @@ class AppState:
         return [c for c in candidates if (BASE_DIR / c).exists()]
 
     def sample_images(self, limit: int = 8) -> List[str]:
-        d = BASE_DIR / "dataset.v1i.yolov8" / "test" / "images"
+        d = sample_image_dir()
         if not d.exists():
             return []
         files = sorted(p.name for p in d.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png"})
@@ -594,7 +602,7 @@ class RequestHandler(BaseHTTPRequestHandler):
         if parsed.path == "/api/sample":
             qs = parse_qs(parsed.query)
             name = Path(qs.get("name", [""])[0]).name
-            img_path = BASE_DIR / "dataset.v1i.yolov8" / "test" / "images" / name
+            img_path = sample_image_dir() / name
             if not img_path.exists():
                 self._send_json({"ok": False, "error": "Sample not found"}, status=404)
                 return
