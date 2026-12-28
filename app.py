@@ -480,7 +480,7 @@ class AppState:
         self.stream_clients = 0
 
     def available_models(self) -> List[str]:
-        candidates = ["best.pt", "new_improve/best.pt"]
+        candidates = ["best.pt", "new_improve/best.pt", "tinh_chinh/best.pt"]
         return [c for c in candidates if (BASE_DIR / c).exists()]
 
     def sample_images(self, limit: int = 8) -> List[str]:

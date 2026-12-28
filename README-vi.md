@@ -23,6 +23,7 @@ Hệ thống phát hiện rác thải trong ảnh, video và webcam, khoanh vùn
 ├── Huan_luyen_Colab.ipynb  # Chạy train_improved.py trên Colab và so sánh với best.pt
 ├── best.pt                 # Mô hình mặc định
 ├── new_improve/            # Mô hình thứ hai, log huấn luyện (runs.zip), trọng số COCO
+├── tinh_chinh/             # Mô hình nhóm tinh chỉnh trên Colab, tham số và nhật ký
 ├── samples/                # 7 ảnh mẫu, mỗi lớp một ảnh
 └── dataset.v1i.yolov8/     # Cấu hình bộ dữ liệu (ảnh phải tải riêng)
 ```
@@ -66,9 +67,10 @@ python test_model.py                          # ảnh mẫu, hoặc tập test n
 python test_model.py --image anh.jpg
 python test_model.py --evaluate               # Precision, Recall, mAP trên tập test
 python experiments/measure_engine.py          # từng bước suy luận, nhận nhầm nền, độ ổn định
+python experiments/real_backgrounds.py best.pt tinh_chinh/best.pt   # nhận nhầm trên nền thật
 ```
 
-Thêm `--no-gui --save-dir ket_qua` để lưu ảnh kết quả thay vì mở cửa sổ. `--evaluate` và `measure_engine.py` cần có bộ dữ liệu; lệnh sau mất khoảng 8 phút trên CPU hai nhân.
+Thêm `--no-gui --save-dir ket_qua` để lưu ảnh kết quả thay vì mở cửa sổ. `--evaluate` và các lệnh trong `experiments/` cần có bộ dữ liệu; `measure_engine.py` mất khoảng 8 phút trên CPU hai nhân.
 
 ### Huấn luyện lại
 
@@ -98,6 +100,9 @@ Tập train gồm 2.723 ảnh gốc, mỗi ảnh được tăng cường thành 
 | --- | --- | --- | --- | --- |
 | `best.pt` (20 epoch) | 0,858 | 0,856 | 0,894 | 0,824 |
 | `new_improve/best.pt` (40 epoch) | 0,841 | 0,785 | 0,863 | 0,741 |
+| `tinh_chinh/best.pt` (tinh chỉnh 15 epoch) | 0,835 | 0,863 | 0,887 | 0,730 |
+
+`tinh_chinh/best.pt` không còn báo nhầm trên ảnh nền tổng hợp (0/350, so với 176/350 của `best.pt`), nhưng không cải thiện trên ảnh nền thật (77/244 so với 57/244) và khoanh vật kém sát hơn. Lần chạy này dùng các tham số trong `tinh_chinh/args.yaml`; `train_improved.py` hiện đã bỏ phép xoay và khởi động bias từ 0.
 
 ## Hạn chế
 

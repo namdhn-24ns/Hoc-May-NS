@@ -65,7 +65,7 @@ def simulate_loosening(degrees: float, perspective: float, n: int = 6000) -> Non
 
 
 if __name__ == "__main__":
-    for w in ("best.pt", "new_improve/best.pt"):
+    for w in ("best.pt", "new_improve/best.pt", "tinh_chinh/best.pt"):
         if (BASE_DIR / w).exists():
             measure_model(w)
     for deg, per in ((0, 0.0), (10, 0.0), (15, 0.0), (0, 0.0005), (15, 0.0005)):

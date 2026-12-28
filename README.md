@@ -23,6 +23,7 @@ Detects waste in images, video and webcam streams, draws a box around each item 
 ├── Huan_luyen_Colab.ipynb  # Runs train_improved.py on Colab and compares it with best.pt
 ├── best.pt                 # Default model
 ├── new_improve/            # Second model, training logs (runs.zip), COCO weights
+├── tinh_chinh/             # Model fine-tuned on Colab, its settings and log
 ├── samples/                # 7 sample images, one per class
 └── dataset.v1i.yolov8/     # Dataset config (images are downloaded separately)
 ```
@@ -66,9 +67,10 @@ python test_model.py                          # sample images, or the test split
 python test_model.py --image photo.jpg
 python test_model.py --evaluate               # precision, recall, mAP on the test split
 python experiments/measure_engine.py          # engine steps, false alarms, stability
+python experiments/real_backgrounds.py best.pt tinh_chinh/best.pt   # false alarms on real backgrounds
 ```
 
-Add `--no-gui --save-dir results` to save annotated images instead of opening a window. `--evaluate` and `measure_engine.py` need the dataset; the latter takes about 8 minutes on a two-core CPU.
+Add `--no-gui --save-dir results` to save annotated images instead of opening a window. `--evaluate` and the `experiments/` scripts need the dataset; `measure_engine.py` takes about 8 minutes on a two-core CPU.
 
 ### Retraining
 
@@ -98,6 +100,9 @@ Measured on the test split with Ultralytics 8.4.264 on CPU:
 | --- | --- | --- | --- | --- |
 | `best.pt` (20 epochs) | 0.858 | 0.856 | 0.894 | 0.824 |
 | `new_improve/best.pt` (40 epochs) | 0.841 | 0.785 | 0.863 | 0.741 |
+| `tinh_chinh/best.pt` (fine-tuned, 15 epochs) | 0.835 | 0.863 | 0.887 | 0.730 |
+
+`tinh_chinh/best.pt` no longer fires on synthetic backgrounds (0/350 against 176/350 for `best.pt`), but it is no better on real ones (77/244 against 57/244) and its boxes are looser. That run used the settings in `tinh_chinh/args.yaml`; `train_improved.py` has since dropped rotation and starts the bias warm-up from 0.
 
 ## Limitations
 
