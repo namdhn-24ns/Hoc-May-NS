@@ -2,6 +2,8 @@
 
 [English](README.md)
 
+Đồ án môn Học Máy (NS), lớp 24NS, Trường Đại học Công nghệ Thông tin và Truyền thông Việt - Hàn.
+
 Hệ thống phát hiện rác thải trong ảnh, video và webcam, khoanh vùng từng vật thể rồi xếp vào nhóm xử lý phù hợp. Mô hình là YOLOv8n, nhận diện 7 lớp:
 
 | Nhóm | Lớp |
@@ -110,11 +112,16 @@ Tập train gồm 2.723 ảnh gốc, mỗi ảnh được tăng cường thành 
 - Lớp nhựa có Recall thấp nhất (0,68 trên tập test), dễ nhầm với kim loại và thủy tinh.
 - CLAHE và ROI mặc định tắt vì làm giảm độ chính xác trên tập test.
 
-## Người đóng góp
+## Nhóm thực hiện
 
-- [k4nnguyen](https://github.com/k4nnguyen)
-- [Phạm Văn Thành](https://github.com/thanhpv2006)
+- Võ Văn Lộc
+- Đoàn Huỳnh Ngọc Nam
+- Cao Tấn Phát
+- Đỗ Cao Trường Sơn
+- Huỳnh Văn Vinh
 
-## Giấy phép
+## Giấy phép và nguồn
 
 Dự án phục vụ học tập và nghiên cứu. Bộ dữ liệu theo CC BY 4.0, thư viện Ultralytics theo AGPL-3.0.
+
+`best.pt` và `new_improve/best.pt` là mô hình có sẵn. `tinh_chinh/best.pt` do nhóm tinh chỉnh.
