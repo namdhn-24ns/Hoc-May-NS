@@ -33,8 +33,8 @@ Hệ thống phát hiện rác thải trong ảnh, video và webcam, khoanh vùn
 Cần Python 3.10 trở lên. Có GPU NVIDIA thì chạy nhanh hơn, không có vẫn dùng được.
 
 ```bash
-git clone https://github.com/caotanphatsub-debug/waste-identification-and-classification.git
-cd waste-identification-and-classification
+git clone https://github.com/namdhn-24ns/Hoc-May-NS.git
+cd Hoc-May-NS
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # Linux, macOS

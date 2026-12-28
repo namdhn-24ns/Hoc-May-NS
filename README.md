@@ -33,8 +33,8 @@ Detects waste in images, video and webcam streams, draws a box around each item 
 Requires Python 3.10 or later. An NVIDIA GPU is faster but not required.
 
 ```bash
-git clone https://github.com/caotanphatsub-debug/waste-identification-and-classification.git
-cd waste-identification-and-classification
+git clone https://github.com/namdhn-24ns/Hoc-May-NS.git
+cd Hoc-May-NS
 python -m venv .venv
 .venv\Scripts\activate          # Windows
 source .venv/bin/activate       # Linux, macOS
