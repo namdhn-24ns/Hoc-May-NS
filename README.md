@@ -2,7 +2,17 @@
 
 [Tiếng Việt](README-vi.md)
 
-Machine Learning (NS) course project, class 24NS, Vietnam - Korea University of Information and Communication Technology.
+Group project for the Machine Learning (NS) course, class 24NS, Vietnam - Korea University of Information and Communication Technology (VKU).
+
+## Team
+
+- Võ Văn Lộc
+- Đoàn Huỳnh Ngọc Nam
+- Cao Tấn Phát
+- Đỗ Cao Trường Sơn
+- Huỳnh Văn Vinh
+
+## Overview
 
 Detects waste in images, video and webcam streams, draws a box around each item and assigns it to a disposal group. The model is YOLOv8n with 7 classes:
 
@@ -111,14 +121,6 @@ Measured on the test split with Ultralytics 8.4.264 on CPU:
 - Every training image contains a single waste type, so mixed scenes are untested.
 - Plastic has the lowest recall (0.68 on the test split) and is often confused with metal and glass.
 - CLAHE and ROI are off by default because they lower accuracy on the test split.
-
-## Team
-
-- Võ Văn Lộc
-- Đoàn Huỳnh Ngọc Nam
-- Cao Tấn Phát
-- Đỗ Cao Trường Sơn
-- Huỳnh Văn Vinh
 
 ## License and sources
 
